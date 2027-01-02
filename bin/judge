@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Load the package beside the resolved bin directory."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+previous = sys.dont_write_bytecode
+try:
+    sys.dont_write_bytecode = True
+    from judge.cli import main
+finally:
+    sys.dont_write_bytecode = previous
+
+if __name__ == '__main__':
+    sys.exit(main())

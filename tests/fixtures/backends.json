@@ -1,0 +1,4 @@
+{
+  "local": {"type":"http","model":"test-model","url":"http://127.0.0.1:8080/judge"},
+  "custom": {"type":"command","model":"test-command","command":["/bin/false"],"timeout":45,"longContext":true}
+}

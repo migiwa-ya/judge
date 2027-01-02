@@ -1,0 +1,20 @@
+{
+  "request": {
+    "model": "test-model",
+    "state": "Checkout has been failing for every customer for the last hour.",
+    "questions": {
+      "urgent": {"type": "noul", "instructions": "Is this support request urgent?"},
+      "team": {
+        "type": "choice",
+        "instructions": "Which team should handle this request?",
+        "criteria": {"billing": "Payments, invoices, and refunds", "technical": "Outages, errors, and configuration", "sales": "Plans and upgrades"}
+      },
+      "severity": {
+        "type": "score",
+        "instructions": "How severe is the customer impact?",
+        "criteria": ["No impact", "Minor", "Major", "Critical"]
+      }
+    }
+  },
+  "response": {"model":"test-model","answers":{"urgent":{"type":"noul","noul":0.9772},"team":{"type":"choice","choice":"technical","confidence":0.9088,"probabilities":{"billing":0.0593,"technical":0.9392,"sales":0.0015}},"severity":{"type":"score","score":2.864,"confidence":0.8215,"legend":{"0":"No impact","1":"Minor","2":"Major","3":"Critical"},"probabilities":{"0":0.0007,"1":0.0007,"2":0.1325,"3":0.8661}}},"usage":{"input_tokens":352,"output_tokens":0}}
+}

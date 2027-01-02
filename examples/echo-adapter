@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Offline demonstration only. Return fixed answers without evaluating state."""
+import json
+import sys
+
+wire = json.load(sys.stdin.buffer)
+answers = {}
+for name, question in wire['questions'].items():
+    kind = question['type']
+    if kind == 'noul':
+        answers[name] = dict(type=kind, noul=0.5)
+        continue
+    criteria = question['criteria']
+    keys = list(criteria) if kind == 'choice' else list(map(str, range(len(criteria))))
+    answer = dict(type=kind, confidence=1, probabilities={k: int(k == keys[0]) for k in keys})
+    if kind == 'choice':
+        answer['choice'] = keys[0]
+    else:
+        answer.update(score=0, legend=dict(zip(keys, criteria)))
+    answers[name] = answer
+print(json.dumps(dict(model=wire['model'], answers=answers,
+                      usage=dict(input_tokens=0, output_tokens=0))))
